@@ -1,0 +1,55 @@
+{
+    "name": "stijnhau/push-bundle",
+    "description": "Web Push (browser notifications) for Symfony apps: subscriptions per user and browser, VAPID sending with expired-subscription cleanup, optional async delivery over Messenger, a subscribe endpoint, a service worker and a small client module.",
+    "keywords": ["symfony", "bundle", "web-push", "push", "notifications", "vapid", "doctrine"],
+    "homepage": "https://github.com/stijnhau/push-bundle",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/orm": "^3.8",
+        "guzzlehttp/psr7": "^2.7 || ^3.0",
+        "minishlink/web-push": "^11.0",
+        "psr/clock": "^1.0",
+        "psr/log": "^3.0",
+        "symfony/clock": "^8.1",
+        "symfony/config": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/http-client": "^8.1",
+        "symfony/http-kernel": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.4",
+        "symfony/browser-kit": "^8.1",
+        "symfony/console": "^8.1",
+        "symfony/messenger": "^8.1",
+        "symfony/security-bundle": "^8.1",
+        "symfony/twig-bundle": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "suggest": {
+        "symfony/messenger": "To send pushes from a worker (stijnhau_push.messenger_transport)",
+        "symfony/security-bundle": "For the subscribe/unsubscribe endpoint (config/routes.php)",
+        "symfony/twig-bundle": "For the push_public_key() and push_enabled() Twig functions",
+        "symfony/asset-mapper": "For the client module, @stijnhau/push-bundle/push.js"
+    },
+    "autoload": {
+        "psr-4": {
+            "Stijnhau\\PushBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Stijnhau\\PushBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "minimum-stability": "stable"
+}
